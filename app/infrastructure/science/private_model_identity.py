@@ -35,16 +35,8 @@ def build_private_scientific_model_identity(
     Model paths are used only to hash the exact runtime artifacts and are
     deliberately excluded from the returned identity.
     """
-    resolved_registry = (
-        registry
-        if registry is not None
-        else build_default_model_registry()
-    )
-    resolved_root = (
-        root
-        if root is not None
-        else Path.cwd()
-    )
+    resolved_registry = registry if registry is not None else build_default_model_registry()
+    resolved_root = root if root is not None else Path.cwd()
 
     models = []
 
@@ -80,9 +72,7 @@ def _build_model_identity(
         model_path = root / model_path
 
     if not model_path.is_file():
-        raise FileNotFoundError(
-            f"configured model artifact does not exist: {model.model_id}"
-        )
+        raise FileNotFoundError(f"configured model artifact does not exist: {model.model_id}")
 
     return {
         "model_id": model.model_id,

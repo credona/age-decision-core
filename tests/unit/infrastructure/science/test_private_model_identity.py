@@ -31,9 +31,7 @@ def test_sha256_file_hashes_exact_bytes(tmp_path) -> None:
     artifact = tmp_path / "model.onnx"
     artifact.write_bytes(b"exact-model-bytes")
 
-    assert sha256_file(artifact) == hashlib.sha256(
-        b"exact-model-bytes"
-    ).hexdigest()
+    assert sha256_file(artifact) == hashlib.sha256(b"exact-model-bytes").hexdigest()
 
 
 def test_private_model_identity_hashes_models_without_exposing_paths(
@@ -76,17 +74,13 @@ def test_private_model_identity_hashes_models_without_exposing_paths(
                 "model_id": "credona.age.test.v1",
                 "model_version": "1.2.3",
                 "task": "age_estimation",
-                "sha256": hashlib.sha256(
-                    b"age-model"
-                ).hexdigest(),
+                "sha256": hashlib.sha256(b"age-model").hexdigest(),
             },
             {
                 "model_id": "credona.face.test.v1",
                 "model_version": "4.5.6",
                 "task": "face_detection",
-                "sha256": hashlib.sha256(
-                    b"face-model"
-                ).hexdigest(),
+                "sha256": hashlib.sha256(b"face-model").hexdigest(),
             },
         ]
     }
